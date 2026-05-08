@@ -8,11 +8,13 @@ public class PlayerController : MonoBehaviour
     public Rigidbody2D rbody2D;
     private InputAction moveAction;
     public Vector2 moveDirection;
+    public SpriteRenderer spriteRenderer;
 
     void Awake()
     {
         rbody2D = GetComponent<Rigidbody2D>();
         moveAction = InputSystem.actions["Move"];
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
     
     void Start()
@@ -24,5 +26,14 @@ public class PlayerController : MonoBehaviour
     {
         moveDirection = moveAction.ReadValue<Vector2>();
         rbody2D.linearVelocity = new Vector2(moveDirection.x * moveSpeed, rbody2D.linearVelocity.y);
+
+        if(moveDirection.x > 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if(moveDirection.x < 0)
+        {
+            spriteRenderer.flipX = true;
+        }
     }
 }
